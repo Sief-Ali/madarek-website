@@ -55,13 +55,9 @@ export default async function Service({params}:{params:Promise<{slug:string}>}){
 
         <aside className="service-detail-aside">
           <span className="status">{service.status}</span>
-          <h3>خلّيك قريب من إطلاق الخدمة</h3>
-          <p>بنجهّز الخدمة على مراحل، وبنراجع طريقة تقديمها وتفاصيلها قبل فتح الطلبات. سجّل اهتمامك علشان توصلك التحديثات.</p>
+          <h3>مهتم بالخدمة؟</h3>
+          <p>سجّل اهتمامك بالخدمة، وهنكون على تواصل معاك عند استقبال الطلبات.</p>
           <Link href="/#early-access" className="button primary">سجّل اهتمامك</Link>
-          <div className="service-detail-note">
-            <strong>ملاحظة عن التوفّر</strong>
-            <p>{detail.note}</p>
-          </div>
           <Link href="/services" className="service-back-link">← ارجع لكل الخدمات</Link>
         </aside>
       </div>
