@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
 
-    if (body.website?.trim()) {
+    if (typeof body.website === "string" && body.website.trim()) {
       return NextResponse.json({ ok: true });
     }
 
@@ -35,12 +35,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const {
-      marketingConsent: _marketingConsent,
-      website: _website,
-      ...data
-    } = parsed.data;
-
+    const data = parsed.data;
     const createdAt = new Date();
     const expiresAt = new Date(createdAt);
     expiresAt.setUTCFullYear(expiresAt.getUTCFullYear() + 2);
@@ -52,7 +47,8 @@ export async function POST(req: NextRequest) {
 
     await collection.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
     const result = await collection.insertOne({
-      ...data,
+      name: data.name,
+      phone: data.phone,
       email: data.email || null,
       createdAt,
       expiresAt,
