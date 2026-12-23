@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
-import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
 import "./globals.css";
 import Link from "next/link";
+import { SiteAnalytics } from "@/components/site-analytics";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -24,14 +24,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
-function sanitizeAnalyticsEvent(event: BeforeSendEvent): BeforeSendEvent {
-  // Do not send query-string values (which can contain personal or tracking data).
-  return {
-    ...event,
-    url: event.url.split("?")[0],
-  };
-}
 
 export default function RootLayout({
   children,
@@ -86,7 +78,7 @@ export default function RootLayout({
             </small>
           </div>
         </footer>
-        <Analytics beforeSend={sanitizeAnalyticsEvent} />
+        <SiteAnalytics />
       </body>
     </html>
   );
