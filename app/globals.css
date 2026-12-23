@@ -139,3 +139,57 @@ body{font-size:17px;line-height:1.9}
 .site-footer .footer-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .site-footer .footer-credit{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.legal-layout{grid-template-columns:1fr}.legal-aside{position:static}.site-footer .footer-top{display:grid;gap:18px}.site-footer .footer-links{gap:10px 16px}}
+
+
+/* Madarek logo lockups */
+.brand {
+  gap: 0;
+  line-height: 1;
+}
+.brand-logo {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  aspect-ratio: 2.7 / 1;
+  overflow: hidden;
+}
+.brand-logo-header {
+  width: clamp(148px, 15vw, 184px);
+}
+.brand-logo img,
+.brand-art-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.footer-brand {
+  width: 184px;
+  margin-bottom: 10px;
+}
+.brand-art {
+  isolation: isolate;
+}
+.brand-art:after {
+  z-index: 0;
+}
+.brand-art-logo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 86%;
+  aspect-ratio: 2.7 / 1;
+  overflow: hidden;
+}
+@media (max-width: 650px) {
+  .brand-logo-header {
+    width: 142px;
+  }
+  .footer-brand {
+    width: 170px;
+  }
+  .brand-art-logo {
+    width: 90%;
+  }
+}
