@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
@@ -35,8 +36,16 @@ export default function RootLayout({
       <body className={cairo.className}>
         <header className="site-header">
           <div className="container nav-inner">
-            <Link href="/" className="brand">
-              <span className="brand-mark">م</span>مدارِك
+            <Link href="/" className="brand" aria-label="مدارِك - الرئيسية">
+              <span className="brand-logo brand-logo-header">
+                <Image
+                  src="/brand/madarek-logo-light-no-bg.png"
+                  alt="مدارِك"
+                  width={1024}
+                  height={1024}
+                  priority
+                />
+              </span>
             </Link>
             <nav>
               <Link href="/services">خدماتنا</Link>
@@ -54,7 +63,18 @@ export default function RootLayout({
           <div className="container">
             <div className="footer-top">
               <div>
-                <b>مدارِك</b>
+                <Link
+                  href="/"
+                  className="brand-logo footer-brand"
+                  aria-label="مدارِك - الرئيسية"
+                >
+                  <Image
+                    src="/brand/madarek-logo-dark-no-bg.png"
+                    alt="مدارِك"
+                    width={1024}
+                    height={1024}
+                  />
+                </Link>
                 <p>مساحة واحدة تدعم شغلك كمعلّم، من الإدارة إلى التجربة التعليمية.</p>
               </div>
               <nav className="footer-links" aria-label="روابط مهمة">

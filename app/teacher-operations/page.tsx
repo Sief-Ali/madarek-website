@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {AppRequestForm} from "@/components/app-request-form";
 import {ProductGallery} from "@/components/product-gallery";
@@ -89,7 +90,16 @@ export default function TeacherOperations(){
             <li>تنظيم بياناتك عبر أماكن التدريس المختلفة</li>
           </ul>
         </div>
-        <div className="brand-art">م</div>
+        <div className="brand-art">
+          <span className="brand-art-logo">
+            <Image
+              src="/brand/madarek-logo-dark-no-bg.png"
+              alt="مدارِك"
+              width={1024}
+              height={1024}
+            />
+          </span>
+        </div>
       </div>
     </section>
 
