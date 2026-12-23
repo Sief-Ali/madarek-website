@@ -107,3 +107,11 @@ body{font-size:17px;line-height:1.9}
   .service-detail-aside h3{font-size:20px}
   .service-detail-aside>p{font-size:14px}
 }
+
+.service-detail-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.service-detail-product-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;min-height:210px}
+.service-detail-product-card>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#edf4fc;color:var(--blue);font-size:12px;font-weight:800}
+.service-detail-product-card h3{font-size:19px;line-height:1.6;color:var(--navy);margin:17px 0 7px}
+.service-detail-product-card p{font-size:15px;line-height:2;color:var(--muted);margin:0}
+@media(max-width:900px){.service-detail-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.service-detail-product-grid{grid-template-columns:1fr;gap:11px}.service-detail-product-card{min-height:0;padding:18px}.service-detail-product-card h3{font-size:18px}.service-detail-product-card p{font-size:14px}}
