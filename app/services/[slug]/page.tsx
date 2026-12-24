@@ -7,8 +7,8 @@ import type { Metadata } from "next";
 const legacyServiceRedirects: Record<string, string> = {
   "lms-platforms": "software-solutions",
   "custom-solutions": "software-solutions",
-  publishing: "educational-content",
-  printing: "educational-content",
+  publishing: "software-solutions",
+  printing: "software-solutions",
 };
 
 export function generateStaticParams() {
