@@ -4,7 +4,7 @@ import { services } from "@/data/services";
 export const metadata = {
   title: "خدماتنا",
   description:
-    "استكشف الخدمات الرقمية والبرمجية التي تقدمها مدارك للمعلّمين.",
+    "استكشف خدمة الحلول البرمجية المتاحة من مدارك للمعلّمين.",
 };
 
 export default function Services() {
@@ -16,11 +16,9 @@ export default function Services() {
             <Link href="/">الرئيسية</Link> / خدماتنا
           </div>
           <span className="eyebrow">خدمات مدارك</span>
-          <h1>خدمات رقمية وبرمجية تحت سقف واحد.</h1>
+          <h1>حلول برمجية تساعدك تطوّر شغلك التعليمي.</h1>
           <p>
-            بنجمع قدرات مختلفة تساعدك تطوّر شغلك التعليمي. كل مشروع بيتحدد
-            حسب احتياجك ونطاقه، وممكن ننسّق القدرات المساندة زي الطباعة والإنتاج
-            ضمن الخدمة بدل ما تحتاج تتعامل مع جهات متعددة.
+            خدمة الحلول البرمجية متاحة الآن. أما المجالات الأخرى مثل التسويق وإدارة السوشيال ميديا ومنصات LMS والإنتاج والطباعة العامة فهي ضمن خطط مدارك القادمة. وتتوفر حاليًا طباعة بطاقات تعريف الطلاب كقدرة مساندة.
           </p>
         </div>
       </section>
@@ -32,13 +30,29 @@ export default function Services() {
               href={`/services/${service.slug}`}
               className="service-card"
             >
-              <small>{service.number} / 05</small>
+              <small>{service.number} / 01</small>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
               <span className="status">{service.status}</span>
               <b>تفاصيل الخدمة ←</b>
             </Link>
           ))}
+        </div>
+      </section>
+      <section className="section soft">
+        <div className="container detail-card">
+          <span className="eyebrow">قريبًا</span>
+          <h2>مجالات جديدة ضمن خطة مدارك.</h2>
+          <p>نعمل على تجهيز مجالات إضافية، وسيتم الإعلان عن كل مجال عند جاهزيته.</p>
+          <ul>
+            <li>منصات التعلّم الإلكتروني (LMS).</li>
+            <li>الحملات الإعلانية والتسويقية.</li>
+            <li>إدارة صفحات التواصل الاجتماعي وصناعة محتواها.</li>
+            <li>التصميم والإنتاج الإبداعي والمحتوى التعليمي.</li>
+            <li>إنتاج وتصوير الحصص والاستوديوهات.</li>
+            <li>الطباعة العامة والمطبوعات التعليمية.</li>
+          </ul>
+          <p>متاح حاليًا أيضًا: طباعة بطاقات تعريف الطلاب.</p>
         </div>
       </section>
       <section className="section soft">
