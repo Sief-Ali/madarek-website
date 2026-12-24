@@ -17,7 +17,7 @@ export default function Home() {
               في مكان واحد.
             </h1>
             <p className="hero-copy">
-              مدارِك بتقدّم حلولًا برمجية للمعلّمين، ومعاها منتج إدارة أعمال المعلّم المتاح الآن بإصداره الأول v1. ومجالات تانية بنجهّزها للإطلاق تدريجيًا.
+              مدارِك بتقدّم حلولًا برمجية للمعلّمين، ومنتج إدارة أعمال المعلّم، ومجموعة من الخدمات التعليمية والرقمية.
             </p>
             <p className="hero-copy brand-promise">
               Everything You Need Under One Roof
@@ -57,7 +57,7 @@ export default function Home() {
             <span className="eyebrow">خدماتنا</span>
             <h2>خدمات رقمية وبرمجية تدعم شغلك التعليمي</h2>
             <p>
-              خدمة الحلول البرمجية متاحة الآن. ومجالات إضافية هتكون متاحة تدريجيًا بعد تجهيزها.
+              استكشف خدمات مدارك، وتعرّف على الخدمات المتاحة حاليًا والمجالات القادمة.
             </p>
           </div>
           <div className="service-grid">
@@ -65,12 +65,12 @@ export default function Home() {
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
-                className="service-card"
+                className={`service-card ${service.availability === "available" ? "featured" : ""}`}
               >
-                <small>{service.number} / 01</small>
+                <small>{service.number} / 08</small>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-                <span className="status">{service.status}</span>
+                <span className={`status ${service.availability === "available" ? "status-available" : "status-upcoming"}`}>{service.status}</span>
                 <b>اعرف التفاصيل ←</b>
               </Link>
             ))}
@@ -86,20 +86,10 @@ export default function Home() {
       <section className="section soft">
         <div className="container">
           <div className="section-title">
-            <span className="eyebrow">قريبًا</span>
-            <h2>مجالات إضافية نجهّزها لك.</h2>
-            <p>هنعلن عن كل مجال عند جاهزيته. طباعة بطاقات تعريف الطلاب متاحة حاليًا كقدرة مساندة.</p>
-            <p>منصات LMS · الحملات الإعلانية · إدارة السوشيال ميديا · التصميم والمحتوى · إنتاج الحصص · الطباعة العامة</p>
-          </div>
-        </div>
-      </section>
-      <section className="section soft">
-        <div className="container">
-          <div className="section-title">
             <span className="eyebrow">منتجاتنا</span>
-            <h2>منتج برمجي متاح للمعلّم</h2>
+            <h2>منتج برمجي للمعلّم</h2>
             <p>
-              إدارة أعمال المعلّم متاح الآن بإصداره الأول v1، مع استمرار إضافة التحسينات والتحديثات.
+              إدارة أعمال المعلّم يساعدك على تنظيم الطلاب والمجموعات وأماكن التدريس والحضور والامتحانات والمتابعة.
             </p>
           </div>
           <div className="service-grid product-grid">
@@ -145,7 +135,7 @@ export default function Home() {
               وإحنا نسهّل باقي الشغل.
             </h2>
             <p>
-              مدارك بتبدأ بخدمة الحلول البرمجية ومنتج إدارة أعمال المعلّم المتاح v1، مع طباعة بطاقات تعريف الطلاب كقدرة مساندة متاحة. أما الطباعة العامة وباقي المجالات الإضافية فهتتوفر لاحقًا.
+              مدارك بتقدّم خدمة الحلول البرمجية ومنتج إدارة أعمال المعلّم، وتوفر طباعة بطاقات تعريف الطلاب. كما نجهّز مجالات أخرى لتكون متاحة قريبًا.
             </p>
           </div>
         </div>
