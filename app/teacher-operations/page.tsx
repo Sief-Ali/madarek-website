@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "إدارة أعمال المعلّم",
   description:
-    "منتج مدارك المتاح بإصداره الأول v1 لإدارة الطلاب والمجموعات والحضور والامتحانات.",
+    "منتج مدارك لإدارة الطلاب والمجموعات والحضور والامتحانات.",
 };
 
 const productAreas = [
@@ -55,17 +55,14 @@ export default function TeacherOperations() {
           <span className="eyebrow">منتج مدارك الأول · Teacher Operations</span>
           <h1>إدارة أعمال المعلّم</h1>
           <p>
-            منتج برمجي متاح الآن بإصداره الأول v1، يساعد المعلّم على تنظيم
+            منتج برمجي متاح الآن، يساعد المعلّم على تنظيم
             الطلاب والمجموعات وأماكن التدريس والحضور والامتحانات والمتابعة من
             مساحة واحدة.
           </p>
           <a href="#request" className="button primary">
             اطلب المنتج أو تواصل معنا ↓
           </a>
-          <span className="status">متاح الآن · v1</span>
-          <p className="product-status-note">
-            الإصدار الأول v1 متاح، ويستمر تطوير المنتج وتحسينه بإصدارات وتحديثات لاحقة.
-          </p>
+          <span className="status">متاح الآن</span>
         </div>
       </section>
 
@@ -75,7 +72,7 @@ export default function TeacherOperations() {
             <span className="eyebrow">App Preview</span>
             <h2>واجهة البرنامج من الداخل</h2>
             <p>
-              لقطات من واجهة المنتج المتاح حاليًا توضّح تجربة الاستخدام والوظائف الأساسية في الإصدار الأول.
+              لقطات من واجهة المنتج المتاح حاليًا توضّح تجربة الاستخدام والوظائف الأساسية.
             </p>
           </div>
           <ProductGallery />
@@ -142,7 +139,7 @@ export default function TeacherOperations() {
               لو حابب تستخدم المنتج أو تناقش احتياجك، ابعتلنا بيانات التواصل وسنتواصل معك لتوضيح الخطوات والتفاصيل.
             </p>
             <p className="request-note">
-              تواصل معنا لمعرفة تفاصيل الحصول على الإصدار الأول v1.
+              تواصل معنا لمعرفة تفاصيل الحصول على المنتج.
             </p>
           </div>
           <AppRequestForm />
