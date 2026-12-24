@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 const manifest = JSON.parse(
   readFileSync(new URL("../data/business-version.json", import.meta.url), "utf8"),
 );
-const semver = /^\\d+\\.\\d+\\.\\d+$/;
+const semver = /^\d+\.\d+\.\d+$/;
 
 if (!semver.test(manifest.businessVersion)) {
   throw new Error("businessVersion must use semantic versioning (MAJOR.MINOR.PATCH).");
@@ -29,13 +29,15 @@ if (
   );
 }
 
-if (manifest.syncStatus === "pending" &&
-  manifest.websiteSyncedVersion === manifest.businessVersion) {
+if (
+  manifest.syncStatus === "pending" &&
+  manifest.websiteSyncedVersion === manifest.businessVersion
+) {
   throw new Error(
     "A website already on the current version should not remain marked pending.",
   );
 }
 
 console.log(
-  `Business baseline v${manifest.businessVersion}; website sync: ${manifest.syncStatus}`,
+  \`Business baseline v\${manifest.businessVersion}; website sync: \${manifest.syncStatus}\`,
 );
