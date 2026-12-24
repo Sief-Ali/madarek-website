@@ -5,17 +5,78 @@ export const services = [
     title: "الحلول البرمجية",
     english: "Software Solutions",
     description:
-      "تصميم وتطوير مواقع وتطبيقات وأنظمة رقمية، مع فهم احتياجك وتحديد نطاق الحل قبل التنفيذ.",
+      "مواقع وتطبيقات وأنظمة رقمية تساعدك تنظّم شغلك التعليمي وتطوّر تجربة طلابك.",
     status: "متاحة الآن",
+    availability: "available",
   },
-] as const;
-
-export const upcomingCapabilities = [
-  "منصات التعلّم الإلكتروني (LMS)",
-  "الحملات الإعلانية والتسويقية",
-  "إدارة صفحات التواصل الاجتماعي وصناعة محتواها",
-  "التصميم والإنتاج الإبداعي",
-  "إعداد ونشر المحتوى والكتب التعليمية",
-  "إنتاج وتصوير الحصص والاستوديوهات",
-  "الطباعة العامة والمطبوعات التعليمية",
+  {
+    slug: "lms-platforms",
+    number: "02",
+    title: "منصات التعلّم الإلكتروني",
+    english: "LMS & Learning Platforms",
+    description:
+      "تجربة تعليمية رقمية تجمع المحتوى والطلاب والتقييم والمتابعة في منصة واحدة.",
+    status: "قريبًا",
+    availability: "upcoming",
+  },
+  {
+    slug: "marketing",
+    number: "03",
+    title: "التسويق والإعلانات",
+    english: "Marketing & Advertising",
+    description:
+      "ساعد طلابك يوصلوا لك من خلال حضور رقمي واضح وحملات مناسبة لهويتك.",
+    status: "قريبًا",
+    availability: "upcoming",
+  },
+  {
+    slug: "creative-media",
+    number: "04",
+    title: "التصميم والإنتاج الإبداعي",
+    english: "Creative Design & Media",
+    description:
+      "تصميمات السوشيال ميديا، الهوية البصرية، العروض والملفات التعليمية.",
+    status: "قريبًا",
+    availability: "upcoming",
+  },
+  {
+    slug: "publishing",
+    number: "05",
+    title: "النشر والتصميم التعليمي",
+    english: "Educational Publishing & Book Design",
+    description:
+      "من غلاف الكتاب إلى تصميم الصفحات وتجهيز المحتوى في شكل احترافي متكامل.",
+    status: "قريبًا",
+    availability: "upcoming",
+  },
+  {
+    slug: "studio-production",
+    number: "06",
+    title: "الاستوديو وإنتاج الحصص",
+    english: "Studio & Lesson Production",
+    description:
+      "نوصّلك باستوديوهات مناسبة ونساعدك تنسّق تسجيل وإنتاج حصصك.",
+    status: "قريبًا",
+    availability: "upcoming",
+  },
+  {
+    slug: "printing",
+    number: "07",
+    title: "الطباعة والإنتاج المادي",
+    english: "Printing & Physical Production",
+    description:
+      "بطاقات الطلاب والمذكرات والمطبوعات والمواد التي تدعم تجربة التدريس.",
+    status: "قريبًا",
+    availability: "upcoming",
+  },
+  {
+    slug: "custom-solutions",
+    number: "08",
+    title: "حلول رقمية مخصّصة",
+    english: "Custom Digital Solutions",
+    description:
+      "مواقع وتطبيقات وأنظمة مصممة حول طريقة عملك واحتياجاتك.",
+    status: "قريبًا",
+    availability: "upcoming",
+  },
 ] as const;
