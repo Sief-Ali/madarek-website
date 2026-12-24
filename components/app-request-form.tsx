@@ -28,7 +28,7 @@ export function AppRequestForm() {
       if (!response.ok) throw new Error(data.error);
 
       setStatus("success");
-      setMessage("استلمنا طلبك واتحفظ بنجاح. هنراجعه ونتواصل معاك قريبًا.");
+      setMessage("وصلنا اهتمامك بنجاح. هنراجعه ونتواصل معاك قريبًا.");
       form.reset();
       setKind("as-is");
     } catch (error) {
@@ -74,7 +74,7 @@ export function AppRequestForm() {
       </label>
 
       <fieldset className="choices">
-        <legend>محتاج البرنامج بأي شكل؟</legend>
+        <legend>حابب تتواصل معانا بخصوص إيه؟</legend>
         <div className="choice-grid">
           <label className="choice">
             <input
@@ -83,8 +83,8 @@ export function AppRequestForm() {
               onChange={() => setKind("as-is")}
             />
             <span>
-              <b>البرنامج بحالته الحالية</b>
-              <small>استخدام النسخة المتاحة بدون تخصيص.</small>
+              <b>متابعة المنتج</b>
+              <small>مهتم أعرف التحديثات وحالة الإتاحة عند توفرها.</small>
             </span>
           </label>
           <label className="choice">
@@ -94,8 +94,8 @@ export function AppRequestForm() {
               onChange={() => setKind("customized")}
             />
             <span>
-              <b>برنامج مخصّص لاحتياجي</b>
-              <small>عندي تعديلات أو متطلبات إضافية.</small>
+              <b>مناقشة احتياج أو تخصيص</b>
+              <small>عندي متطلبات أو فكرة أحب أشاركها.</small>
             </span>
           </label>
         </div>
@@ -103,10 +103,10 @@ export function AppRequestForm() {
 
       {kind === "customized" && (
         <label>
-          تفاصيل التخصيص <span className="optional">اختياري — تقدر تسيبه فاضي</span>
+          تفاصيل الاحتياج <span className="optional">اختياري — تقدر تسيبه فاضي</span>
           <textarea
             name="specifications"
-            placeholder="اكتب أي تفاصيل أو تعديلات محتاجها..."
+            placeholder="اكتب أي تفاصيل أو متطلبات..."
           />
           <span className="optional">
             من فضلك ما تكتبش بيانات الطلاب أو أي معلومات شخصية حساسة هنا.
@@ -122,7 +122,7 @@ export function AppRequestForm() {
       <label className="consent-field">
         <input name="privacyConsent" type="checkbox" required />
         <span>
-          أوافق على معالجة بياناتي للرد على طلبي وفق{" "}
+          أوافق على معالجة بياناتي للرد على اهتمامي وفق{" "}
           <a href="/privacy" target="_blank" rel="noreferrer">
             سياسة الخصوصية
           </a>
@@ -131,11 +131,11 @@ export function AppRequestForm() {
       </label>
 
       <button className="button primary" disabled={status === "loading"}>
-        {status === "loading" ? "جارٍ حفظ الطلب…" : "إرسال طلب البرنامج ↖"}
+        {status === "loading" ? "جارٍ إرسال الاهتمام…" : "إرسال اهتمامي ↖"}
       </button>
 
       <small className="request-note">
-        إرسال الطلب مش معناه تأكيد الشراء. هنتواصل معاك لتأكيد التفاصيل والتكلفة.
+        إرسال الاهتمام لا يعني أن المنتج متاح للاستخدام أو الشراء حاليًا.
       </small>
 
       {message && (
