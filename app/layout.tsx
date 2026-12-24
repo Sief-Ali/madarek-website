@@ -4,6 +4,7 @@ import { Cairo } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { BUSINESS_BASELINE_VERSION } from "@/data/business-version";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -18,6 +19,9 @@ export const metadata: Metadata = {
   },
   description:
     "مدارِك — خدمات رقمية وبرمجية تساعد المعلّم على إدارة عمله وتطوير تجربته التعليمية.",
+  other: {
+    "madarek-business-version": BUSINESS_BASELINE_VERSION,
+  },
   openGraph: {
     title: "مدارِك",
     description: "كل ما يحتاجه المعلّم، في مكان واحد.",
@@ -47,8 +51,9 @@ export default function RootLayout({
                 />
               </span>
             </Link>
-            <nav>
+            <nav aria-label="التنقل الرئيسي">
               <Link href="/services">خدماتنا</Link>
+              <Link href="/products">منتجاتنا</Link>
               <Link href="/about">عن مدارك</Link>
             </nav>
             <Link href="/#early-access" className="nav-cta">
@@ -78,6 +83,8 @@ export default function RootLayout({
                 <p>مساحة واحدة تدعم شغلك كمعلّم، من الإدارة إلى التجربة التعليمية.</p>
               </div>
               <nav className="footer-links" aria-label="روابط مهمة">
+                <Link href="/services">خدماتنا</Link>
+                <Link href="/products">منتجاتنا</Link>
                 <Link href="/about">عن مدارك</Link>
                 <Link href="/privacy">سياسة الخصوصية</Link>
                 <Link href="/terms">الشروط والأحكام</Link>
@@ -94,6 +101,9 @@ export default function RootLayout({
                 <a href="https://sief.is-a.dev" target="_blank" rel="noreferrer">
                   سيف علي
                 </a>
+              </span>
+              <span className="business-version">
+                Business baseline v{BUSINESS_BASELINE_VERSION}
               </span>
             </small>
           </div>
