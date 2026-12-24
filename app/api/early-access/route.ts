@@ -14,6 +14,7 @@ const schema = z.object({
     .or(z.literal(""))
     .default(""),
   marketingConsent: z.literal("on"),
+  serviceInterest: z.string().trim().max(100).optional().default(""),
   website: z.string().optional(),
 });
 
@@ -53,6 +54,7 @@ export async function POST(req: NextRequest) {
       createdAt,
       expiresAt,
       marketingConsent: true,
+      serviceInterest: data.serviceInterest || null,
       marketingConsentAt: createdAt,
       privacyPolicyVersion: PRIVACY_POLICY_VERSION,
       source: "website-early-access",
