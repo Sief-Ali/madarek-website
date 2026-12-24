@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/data/services";
+import { products } from "@/data/products";
 import { EarlyAccessForm } from "@/components/early-access-form";
 
 export default function Home() {
@@ -16,19 +17,21 @@ export default function Home() {
               في مكان واحد.
             </h1>
             <p className="hero-copy">
-              مدارِك مساحة بتجمع الخدمات الرقمية والبرمجية اللي تساعدك تدير شغلك،
-              تطوّر محتواك، وتقدّم تجربة تعليمية أفضل — من أول تنظيم الطلاب لحد
-              إنتاج حصصك.
+              مدارِك بتجمع الخدمات الرقمية والحلول البرمجية اللي تساعدك تطوّر
+              شغلك التعليمي — من تنظيم العمليات والمحتوى إلى التسويق والإنتاج.
+            </p>
+            <p className="hero-copy brand-promise">
+              Everything You Need Under One Roof
             </p>
             <div className="actions">
               <Link className="button primary" href="/services">
-                اكتشف خدمات مدارك ↖
+                اكتشف خدماتنا ↖
               </Link>
-              <a className="button secondary" href="#early-access">
-                خليك من أوائلنا
-              </a>
+              <Link className="button secondary" href="/products">
+                استكشف منتجاتنا
+              </Link>
             </div>
-            <small>بنبدأ خطوة بخطوة، وخدماتنا هتكون متاحة تباعًا.</small>
+            <small>كل خدمة أو مشروع بيتحدد نطاقه وتفاصيله قبل الاتفاق.</small>
           </div>
           <div className="hero-art">
             <div className="hero-card">
@@ -36,7 +39,7 @@ export default function Home() {
                 مساحة المعلّم <span>مدارِك</span>
               </b>
               <strong>كل شغلك… أوضح.</strong>
-              <small>إدارة · محتوى · تجربة تعليمية</small>
+              <small>حلول · محتوى · تجربة تعليمية</small>
               <div className="chart">
                 {[35, 55, 43, 77, 62, 91, 70].map((height, index) => (
                   <i key={index} style={{ height: `${height}%` }} />
@@ -52,25 +55,21 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="section-title">
-            <span className="eyebrow">خدمات مدارك</span>
-            <h2>مش مجرد برنامج… منظومة بتكبر مع احتياجاتك</h2>
+            <span className="eyebrow">خدماتنا</span>
+            <h2>خدمات رقمية وبرمجية تدعم شغلك التعليمي</h2>
             <p>
-              مجموعة خدمات مترابطة، تقدر تبدأ باللي تحتاجه دلوقتي وتوسّع تجربتك
-              مع الوقت.
+              اختار نوع الدعم اللي تحتاجه. ممكن نجمع أكتر من قدرة في مشروع واحد،
+              بما فيها الإنتاج والطباعة المساندة عند الحاجة.
             </p>
           </div>
           <div className="service-grid">
             {services.map((service) => (
               <Link
                 key={service.slug}
-                href={
-                  service.featured
-                    ? "/teacher-operations"
-                    : `/services/${service.slug}`
-                }
-                className={`service-card ${service.featured ? "featured" : ""}`}
+                href={`/services/${service.slug}`}
+                className="service-card"
               >
-                <small>{service.number} / 08</small>
+                <small>{service.number} / 05</small>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
                 <span className="status">{service.status}</span>
@@ -78,10 +77,47 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <div className="section-actions">
+            <Link className="button secondary" href="/services">
+              كل خدماتنا
+            </Link>
+          </div>
         </div>
       </section>
 
       <section className="section soft">
+        <div className="container">
+          <div className="section-title">
+            <span className="eyebrow">منتجاتنا</span>
+            <h2>منتجات برمجية بنطوّرها لاحتياجات المعلّم</h2>
+            <p>
+              المنتجات هي أدوات محددة من تطوير مدارك، وليست قائمة الخدمات نفسها.
+            </p>
+          </div>
+          <div className="service-grid product-grid">
+            {products.map((product) => (
+              <Link
+                key={product.slug}
+                href={product.href}
+                className="service-card featured"
+              >
+                <small>{product.english}</small>
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+                <span className="status">{product.status}</span>
+                <b>تفاصيل المنتج ←</b>
+              </Link>
+            ))}
+          </div>
+          <div className="section-actions">
+            <Link className="button secondary" href="/products">
+              كل منتجاتنا
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container split">
           <div className="brand-art">
             <span className="brand-art-logo">
@@ -101,9 +137,9 @@ export default function Home() {
               وإحنا نسهّل باقي الشغل.
             </h2>
             <p>
-              فاهمين إن شغل المعلّم مش بيقف عند شرح الحصة. فيه تنظيم ومتابعة
-              ومحتوى وتسويق وتجهيزات كتير. مدارك بتجمع الخدمات دي في تجربة واحدة،
-              من غير ما تفترض إن كل معلّم محتاج نفس الحل.
+              بدل ما تدور على جهة مختلفة لكل احتياج، مدارك بتجمع الخدمات الرقمية
+              والبرمجية والقدرات المساندة في تجربة أوضح. الطباعة والإنتاج المادي
+              بيكونوا جزءًا من تنفيذ الخدمة لما المشروع يحتاجهم، مش خدمات منفصلة.
             </p>
           </div>
         </div>
@@ -114,13 +150,13 @@ export default function Home() {
           <div>
             <span className="eyebrow">خليك قريب</span>
             <h2>
-              مدارك لسه بتبدأ.
+              تابع تطور مدارك.
               <br />
-              خلّيك من أوائل الناس.
+              وخليك على تواصل.
             </h2>
             <p>
-              سيب بياناتك، وهنبعتلك تحديثات عن إطلاق الخدمات والمنتجات الجديدة.
-              التسجيل مش طلب شراء ومش بيلزمك بأي حاجة.
+              سيب بياناتك، وهنبعتلك تحديثات عن الخدمات والمنتجات. التسجيل مش طلب
+              شراء ومش بيلزمك بأي حاجة.
             </p>
           </div>
           <EarlyAccessForm />
