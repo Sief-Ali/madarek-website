@@ -1,118 +1,156 @@
 import Image from "next/image";
 import Link from "next/link";
-import {AppRequestForm} from "@/components/app-request-form";
-import {ProductGallery} from "@/components/product-gallery";
-import type {Metadata} from "next";
+import { AppRequestForm } from "@/components/app-request-form";
+import { ProductGallery } from "@/components/product-gallery";
+import type { Metadata } from "next";
 
-export const metadata:Metadata={
-  title:"إدارة أعمال المعلّم",
-  description:"نظّم بيانات الطلاب والمجموعات والحضور والامتحانات وتواصل المتابعة من مساحة واحدة."
+export const metadata: Metadata = {
+  title: "إدارة أعمال المعلّم",
+  description:
+    "منتج مدارك لإدارة الطلاب والمجموعات والحضور والامتحانات. المنتج موجود وقيد التطوير والتحسين.",
 };
 
-const productAreas=[
+const productAreas = [
   {
-    title:"الطلاب وملفاتهم",
-    description:"احتفظ ببيانات طلابك وسجلاتهم في مساحة واحدة بدل تكرار نفس المعلومات في أكتر من كشف. تقدر ترتّب الطلاب حسب مجموعاتهم ودرجاتهم وتحدّث بياناتهم مع تغيّر احتياجاتك."
+    title: "الطلاب وملفاتهم",
+    description:
+      "احتفظ ببيانات طلابك وسجلاتهم في مساحة واحدة بدل تكرار نفس المعلومات في أكتر من كشف. تقدر ترتّب الطلاب حسب مجموعاتهم ودرجاتهم وتحدّث بياناتهم مع تغيّر احتياجاتك.",
   },
   {
-    title:"المجموعات والصفوف",
-    description:"نظّم مجموعاتك والصفوف أو المراحل المرتبطة بيها، وانقل الطالب بين المجموعات عند الحاجة مع الحفاظ على تنظيم سجلاته."
+    title: "المجموعات والصفوف",
+    description:
+      "نظّم مجموعاتك والصفوف أو المراحل المرتبطة بيها، وانقل الطالب بين المجموعات عند الحاجة مع الحفاظ على تنظيم سجلاته.",
   },
   {
-    title:"أماكن التدريس",
-    description:"لو بتشرح في أكتر من سنتر أو مكان، تقدر ترتّب مجموعاتك حسب مكان التدريس. المكان هنا جزء من تنظيم شغلك كمعلّم، مش هو صاحب الحساب أو مالك سجلات طلابك."
+    title: "أماكن التدريس",
+    description:
+      "لو بتشرح في أكتر من سنتر أو مكان، تقدر ترتّب مجموعاتك حسب مكان التدريس. المكان هنا جزء من تنظيم شغلك كمعلّم، مش هو صاحب الحساب أو مالك سجلات طلابك.",
   },
   {
-    title:"الحضور باستخدام الباركود",
-    description:"استخدم قارئ باركود USB وبطاقات الطلاب لتسهيل الوصول لسجل الطالب وتسجيل الحضور. وتفضل بيانات الطالب داخل حسابك، مش مكتوبة مكشوفة على البطاقة."
+    title: "الحضور باستخدام الباركود",
+    description:
+      "استخدم قارئ باركود USB وبطاقات الطلاب لتسهيل الوصول لسجل الطالب وتسجيل الحضور. وتفضل بيانات الطالب داخل حسابك، مش مكتوبة مكشوفة على البطاقة.",
   },
   {
-    title:"الامتحانات والتقييمات",
-    description:"نظّم الامتحانات ودرجات الطلاب وتقييماتهم بحيث تقدر ترجع لسجل كل طالب وتتابع مستواه عبر مجموعاتك."
+    title: "الامتحانات والتقييمات",
+    description:
+      "نظّم الامتحانات ودرجات الطلاب وتقييماتهم بحيث تقدر ترجع لسجل كل طالب وتتابع مستواه عبر مجموعاتك.",
   },
   {
-    title:"متابعة التواصل مع أولياء الأمور",
-    description:"جهّز ونظّم رسائل المتابعة من خلال قائمة WhatsApp المخصصة، وراجع الرسائل قبل إرسالها حسب طريقة تواصلك مع كل ولي أمر."
-  }
+    title: "متابعة التواصل مع أولياء الأمور",
+    description:
+      "جهّز ونظّم رسائل المتابعة من خلال قائمة WhatsApp المخصصة، وراجع الرسائل قبل إرسالها حسب طريقة تواصلك مع كل ولي أمر.",
+  },
 ];
 
-export default function TeacherOperations(){
-  return <>
-    <section className="small-hero">
-      <div className="container">
-        <div className="breadcrumb"><Link href="/">الرئيسية</Link> / <Link href="/services">الخدمات</Link> / إدارة أعمال المعلّم</div>
-        <span className="eyebrow">منتج مدارك الأول</span>
-        <h1>إدارة أعمال المعلّم</h1>
-        <p>كل تفاصيل شغلك التعليمي في مساحة واحدة. نظّم طلابك ومجموعاتك، تابع الحضور والامتحانات، واحتفظ بسجلات تساعدك تشوف الصورة كاملة — حتى لو بتدرّس في أكتر من مكان.</p>
-        <a href="#request" className="button primary">اطلب البرنامج ↓</a>
-        <span className="status">متاح لطلبات الاستخدام</span>
-      </div>
-    </section>
+export default function TeacherOperations() {
+  return (
+    <>
+      <section className="small-hero">
+        <div className="container">
+          <div className="breadcrumb">
+            <Link href="/">الرئيسية</Link> /{" "}
+            <Link href="/products">منتجاتنا</Link> / إدارة أعمال المعلّم
+          </div>
+          <span className="eyebrow">منتج مدارك الأول · Teacher Operations</span>
+          <h1>إدارة أعمال المعلّم</h1>
+          <p>
+            منتج برمجي موجود بنطوّره ونحسّنه حاليًا، لمساعدة المعلّم على تنظيم
+            الطلاب والمجموعات وأماكن التدريس والحضور والامتحانات والمتابعة من
+            مساحة واحدة.
+          </p>
+          <a href="#request" className="button primary">
+            سجّل اهتمامك بالمنتج ↓
+          </a>
+          <span className="status">قيد التطوير والتحسين</span>
+          <p className="product-status-note">
+            المنتج في مرحلة متوسطة من التطوير والتحسين. تفاصيل الإتاحة والإصدار
+            المستقر هتتحدّث مع تقدّم العمل.
+          </p>
+        </div>
+      </section>
 
-    <section className="section">
-      <div className="container">
-        <div className="section-title">
-          <span className="eyebrow">App Preview</span>
-          <h2>واجهة البرنامج من الداخل</h2>
-          <p>تصفّح لقطات من واجهة البرنامج وشوف طريقة تنظيم البيانات والوظائف الأساسية.</p>
+      <section className="section">
+        <div className="container">
+          <div className="section-title">
+            <span className="eyebrow">App Preview</span>
+            <h2>واجهة البرنامج من الداخل</h2>
+            <p>
+              لقطات من واجهة المنتج الحالي توضّح أجزاء من تجربة الاستخدام
+              والوظائف التي يجري تطويرها.
+            </p>
+          </div>
+          <ProductGallery />
         </div>
-        <ProductGallery/>
-      </div>
-    </section>
+      </section>
 
-    <section className="section soft">
-      <div className="container">
-        <div className="section-title">
-          <span className="eyebrow">مصمم للمعلّم</span>
-          <h2>كل جزء من شغلك له مكان واضح.</h2>
-          <p>البرنامج موجّه للمعلّم نفسه؛ سواء بتدرّس في مكان واحد أو بتتنقل بين أكتر من مكان ومجموعة.</p>
+      <section className="section soft">
+        <div className="container">
+          <div className="section-title">
+            <span className="eyebrow">مصمم للمعلّم</span>
+            <h2>كل جزء من شغلك له مكان واضح.</h2>
+            <p>
+              المنتج موجّه للمعلّم نفسه؛ سواء بتدرّس في مكان واحد أو بتتنقل بين
+              أكتر من مكان ومجموعة.
+            </p>
+          </div>
+          <div className="service-detail-product-grid">
+            {productAreas.map((area, index) => (
+              <article className="service-detail-product-card" key={area.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{area.title}</h3>
+                <p>{area.description}</p>
+              </article>
+            ))}
+          </div>
         </div>
-        <div className="service-detail-product-grid">
-          {productAreas.map((area,index)=><article className="service-detail-product-card" key={area.title}>
-            <span>{String(index+1).padStart(2,"0")}</span>
-            <h3>{area.title}</h3>
-            <p>{area.description}</p>
-          </article>)}
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section className="section">
-      <div className="container split">
-        <div>
-          <span className="eyebrow">من البيانات لقرارات أوضح</span>
-          <h2>مش الهدف إنك تسجّل بيانات وبس.</h2>
-          <p>اجمع بيانات الطلاب والحضور ونتائج الامتحانات في مكان واحد، وارجع لها بسهولة وقت ما تحتاج تراجع مجموعة أو تتابع طالب.</p>
-          <ul className="feature-list">
-            <li>الرجوع لسجل الطالب ومجموعته بسهولة</li>
-            <li>مراجعة الحضور والغياب حسب المجموعة</li>
-            <li>متابعة نتائج الامتحانات والتقييمات</li>
-            <li>تنظيم بياناتك عبر أماكن التدريس المختلفة</li>
-          </ul>
+      <section className="section">
+        <div className="container split">
+          <div>
+            <span className="eyebrow">من البيانات لقرارات أوضح</span>
+            <h2>مش الهدف إنك تسجّل بيانات وبس.</h2>
+            <p>
+              اجمع بيانات الطلاب والحضور ونتائج الامتحانات في مكان واحد، وارجع
+              لها بسهولة وقت ما تحتاج تراجع مجموعة أو تتابع طالب.
+            </p>
+            <ul className="feature-list">
+              <li>الرجوع لسجل الطالب ومجموعته بسهولة</li>
+              <li>مراجعة الحضور والغياب حسب المجموعة</li>
+              <li>متابعة نتائج الامتحانات والتقييمات</li>
+              <li>تنظيم بياناتك عبر أماكن التدريس المختلفة</li>
+            </ul>
+          </div>
+          <div className="brand-art">
+            <span className="brand-art-logo">
+              <Image
+                src="/brand/madarek-logo-dark-no-bg.png"
+                alt="مدارِك"
+                width={1024}
+                height={1024}
+              />
+            </span>
+          </div>
         </div>
-        <div className="brand-art">
-          <span className="brand-art-logo">
-            <Image
-              src="/brand/madarek-logo-dark-no-bg.png"
-              alt="مدارِك"
-              width={1024}
-              height={1024}
-            />
-          </span>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section className="section soft" id="request">
-      <div className="container request-layout">
-        <div>
-          <span className="eyebrow">طلب البرنامج</span>
-          <h2>خلّينا نعرف طريقة شغلك.</h2>
-          <p>اطلب البرنامج بحالته الحالية، أو وضّح التعديلات اللي محتاجها. هنراجع احتياجك ونوضح المتاح والتكلفة قبل أي اتفاق.</p>
-          <p className="request-note">إرسال الطلب مش معناه تأكيد الشراء. هنتواصل معاك لتأكيد التفاصيل والتكلفة قبل أي اتفاق.</p>
+      <section className="section soft" id="request">
+        <div className="container request-layout">
+          <div>
+            <span className="eyebrow">التواصل حول المنتج</span>
+            <h2>خلّينا نعرف احتياجك.</h2>
+            <p>
+              لو مهتم بالمنتج أو عندك احتياج معين، ابعتلنا بيانات التواصل.
+              هنوضح لك حالة التطوير وما يمكن مناقشته حاليًا قبل أي اتفاق.
+            </p>
+            <p className="request-note">
+              إرسال الاهتمام لا يعني أن المنتج متاح للاستخدام أو الشراء حاليًا.
+            </p>
+          </div>
+          <AppRequestForm />
         </div>
-        <AppRequestForm/>
-      </div>
-    </section>
-  </>;
+      </section>
+    </>
+  );
 }
