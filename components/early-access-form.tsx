@@ -1,10 +1,21 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { services } from "@/data/services";
 
 export function EarlyAccessForm() {
   const [status, setStatus] = useState("");
   const [message, setMessage] = useState("");
+  const [serviceInterest, setServiceInterest] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setServiceInterest(params.get("interest") ?? "");
+  }, []);
+
+  const selectedService =
+    services.find((service) => service.slug === serviceInterest)?.title ??
+    (serviceInterest === "student-id-printing" ? "طباعة بطاقات تعريف الطلاب" : "");
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -22,7 +33,11 @@ export function EarlyAccessForm() {
       if (!response.ok) throw new Error(data.error);
 
       setStatus("success");
-      setMessage("اتسجل اهتمامك بنجاح. هنحتفظ ببياناتك للتواصل معاك بخصوص تحديثات مدارك.");
+      setMessage(
+        selectedService
+          ? "اتسجل اهتمامك بالخدمة بنجاح. هنكون على تواصل معاك."
+          : "اتسجل اهتمامك بنجاح. هنحتفظ ببياناتك للتواصل معاك بخصوص مدارك.",
+      );
       form.reset();
     } catch (error) {
       setStatus("error");
@@ -34,6 +49,12 @@ export function EarlyAccessForm() {
 
   return (
     <form className="early-form" onSubmit={submit}>
+      {selectedService && (
+        <p className="selected-interest">
+          اهتمامك بـ: <strong>{selectedService}</strong>
+        </p>
+      )}
+      <input type="hidden" name="serviceInterest" value={serviceInterest} />
       <div className="form-grid">
         <label>
           اسم المعلّم
@@ -71,7 +92,8 @@ export function EarlyAccessForm() {
       <label className="consent-field">
         <input name="marketingConsent" type="checkbox" required />
         <span>
-          أوافق على استخدام بياناتي للتواصل معي بشأن إطلاق خدمات مدارك وتحديثاتها،
+          أوافق على استخدام بياناتي للتواصل معي بشأن
+          {selectedService ? ` ${selectedService} ` : " خدمات مدارك وتحديثاتها "}
           وفق{" "}
           <a href="/privacy" target="_blank" rel="noreferrer">
             سياسة الخصوصية
