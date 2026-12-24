@@ -17,8 +17,7 @@ export default function Home() {
               في مكان واحد.
             </h1>
             <p className="hero-copy">
-              مدارِك بتجمع الخدمات الرقمية والحلول البرمجية اللي تساعدك تطوّر
-              شغلك التعليمي — من تنظيم العمليات والمحتوى إلى التسويق والإنتاج.
+              مدارِك بتقدّم حلولًا برمجية للمعلّمين، ومعاها منتج إدارة أعمال المعلّم المتاح الآن بإصداره الأول v1. ومجالات تانية بنجهّزها للإطلاق تدريجيًا.
             </p>
             <p className="hero-copy brand-promise">
               Everything You Need Under One Roof
@@ -58,8 +57,7 @@ export default function Home() {
             <span className="eyebrow">خدماتنا</span>
             <h2>خدمات رقمية وبرمجية تدعم شغلك التعليمي</h2>
             <p>
-              اختار نوع الدعم اللي تحتاجه. ممكن نجمع أكتر من قدرة في مشروع واحد،
-              بما فيها الإنتاج والطباعة المساندة عند الحاجة.
+              خدمة الحلول البرمجية متاحة الآن. ومجالات إضافية هتكون متاحة تدريجيًا بعد تجهيزها.
             </p>
           </div>
           <div className="service-grid">
@@ -69,7 +67,7 @@ export default function Home() {
                 href={`/services/${service.slug}`}
                 className="service-card"
               >
-                <small>{service.number} / 05</small>
+                <small>{service.number} / 01</small>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
                 <span className="status">{service.status}</span>
@@ -88,10 +86,20 @@ export default function Home() {
       <section className="section soft">
         <div className="container">
           <div className="section-title">
+            <span className="eyebrow">قريبًا</span>
+            <h2>مجالات إضافية نجهّزها لك.</h2>
+            <p>هنعلن عن كل مجال عند جاهزيته. طباعة بطاقات تعريف الطلاب متاحة حاليًا كقدرة مساندة.</p>
+            <p>منصات LMS · الحملات الإعلانية · إدارة السوشيال ميديا · التصميم والمحتوى · إنتاج الحصص · الطباعة العامة</p>
+          </div>
+        </div>
+      </section>
+      <section className="section soft">
+        <div className="container">
+          <div className="section-title">
             <span className="eyebrow">منتجاتنا</span>
-            <h2>منتجات برمجية بنطوّرها لاحتياجات المعلّم</h2>
+            <h2>منتج برمجي متاح للمعلّم</h2>
             <p>
-              المنتجات هي أدوات محددة من تطوير مدارك، وليست قائمة الخدمات نفسها.
+              إدارة أعمال المعلّم متاح الآن بإصداره الأول v1، مع استمرار إضافة التحسينات والتحديثات.
             </p>
           </div>
           <div className="service-grid product-grid">
