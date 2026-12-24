@@ -28,7 +28,7 @@ export function AppRequestForm() {
       if (!response.ok) throw new Error(data.error);
 
       setStatus("success");
-      setMessage("وصلنا اهتمامك بنجاح. هنراجعه ونتواصل معاك قريبًا.");
+      setMessage("وصلنا طلبك بنجاح. هنراجعه ونتواصل معاك قريبًا.");
       form.reset();
       setKind("as-is");
     } catch (error) {
@@ -83,8 +83,8 @@ export function AppRequestForm() {
               onChange={() => setKind("as-is")}
             />
             <span>
-              <b>متابعة المنتج</b>
-              <small>مهتم أعرف التحديثات وحالة الإتاحة عند توفرها.</small>
+              <b>الحصول على المنتج</b>
+              <small>حابب أحصل على الإصدار الأول v1.</small>
             </span>
           </label>
           <label className="choice">
@@ -131,11 +131,11 @@ export function AppRequestForm() {
       </label>
 
       <button className="button primary" disabled={status === "loading"}>
-        {status === "loading" ? "جارٍ إرسال الاهتمام…" : "إرسال اهتمامي ↖"}
+        {status === "loading" ? "جارٍ إرسال الاهتمام…" : "إرسال الطلب ↖"}
       </button>
 
       <small className="request-note">
-        إرسال الاهتمام لا يعني أن المنتج متاح للاستخدام أو الشراء حاليًا.
+        هنراجع طلبك ونتواصل معاك لتأكيد التفاصيل والخطوات.
       </small>
 
       {message && (
