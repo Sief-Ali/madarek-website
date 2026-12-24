@@ -4,7 +4,7 @@ import { services } from "@/data/services";
 export const metadata = {
   title: "خدماتنا",
   description:
-    "استكشف خدمة الحلول البرمجية المتاحة من مدارك للمعلّمين.",
+    "استكشف خدمات مدارك للمعلّمين، من الحلول البرمجية المتاحة إلى المجالات القادمة.",
 };
 
 export default function Services() {
@@ -16,9 +16,10 @@ export default function Services() {
             <Link href="/">الرئيسية</Link> / خدماتنا
           </div>
           <span className="eyebrow">خدمات مدارك</span>
-          <h1>حلول برمجية تساعدك تطوّر شغلك التعليمي.</h1>
+          <h1>كل احتياجات شغلك التعليمي، في صورة خدمات.</h1>
           <p>
-            خدمة الحلول البرمجية متاحة الآن. أما المجالات الأخرى مثل التسويق وإدارة السوشيال ميديا ومنصات LMS والإنتاج والطباعة العامة فهي ضمن خطط مدارك القادمة. وتتوفر حاليًا طباعة بطاقات تعريف الطلاب كقدرة مساندة.
+            اكتشف مجالات خدمات مدارك، وتعرّف على تفاصيل كل خدمة. الحلول البرمجية
+            متاحة الآن، وباقي الخدمات هنعلن عن استقبال طلباتها عند جاهزيتها.
           </p>
         </div>
       </section>
@@ -28,12 +29,14 @@ export default function Services() {
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="service-card"
+              className={`service-card ${service.availability === "available" ? "featured" : ""}`}
             >
-              <small>{service.number} / 01</small>
+              <small>{service.number} / 08</small>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <span className="status">{service.status}</span>
+              <span className={`status ${service.availability === "available" ? "status-available" : "status-upcoming"}`}>
+                {service.status}
+              </span>
               <b>تفاصيل الخدمة ←</b>
             </Link>
           ))}
@@ -41,32 +44,12 @@ export default function Services() {
       </section>
       <section className="section soft">
         <div className="container detail-card">
-          <span className="eyebrow">قريبًا</span>
-          <h2>مجالات جديدة ضمن خطة مدارك.</h2>
-          <p>نعمل على تجهيز مجالات إضافية، وسيتم الإعلان عن كل مجال عند جاهزيته.</p>
-          <ul>
-            <li>منصات التعلّم الإلكتروني (LMS).</li>
-            <li>الحملات الإعلانية والتسويقية.</li>
-            <li>إدارة صفحات التواصل الاجتماعي وصناعة محتواها.</li>
-            <li>التصميم والإنتاج الإبداعي والمحتوى التعليمي.</li>
-            <li>إنتاج وتصوير الحصص والاستوديوهات.</li>
-            <li>الطباعة العامة والمطبوعات التعليمية.</li>
-          </ul>
-          <p>متاح حاليًا أيضًا: طباعة بطاقات تعريف الطلاب.</p>
-        </div>
-      </section>
-      <section className="section soft">
-        <div className="container detail-card">
-          <span className="eyebrow">خدمات ومنتجات</span>
-          <h2>الخدمة هي القدرة، والمنتج هو الأداة.</h2>
+          <span className="eyebrow">قدرة متاحة</span>
+          <h2>طباعة بطاقات تعريف الطلاب</h2>
           <p>
-            الحلول البرمجية هي إحدى خدمات مدارك، ومنتج إدارة أعمال المعلّم مثال
-            على منتج برمجي يندرج تحتها. استكشف المنتجات لمعرفة تفاصيل كل منتج
-            وحالته الحالية.
+            تتوفر حاليًا طباعة بطاقات تعريف الطلاب كقدرة مساندة، ويمكنك
+            الاستفسار عنها ضمن احتياجاتك.
           </p>
-          <Link href="/products" className="button primary">
-            استكشف منتجاتنا
-          </Link>
         </div>
       </section>
     </>
