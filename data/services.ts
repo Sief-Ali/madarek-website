@@ -1,13 +1,13 @@
 export const services = [
   {
-    slug: "teacher-operations",
+    slug: "software-solutions",
     number: "01",
-    title: "إدارة أعمال المعلّم",
-    english: "Teacher Operations Software",
+    title: "الحلول البرمجية",
+    english: "Software Solutions",
     description:
-      "نظّم مجموعاتك وطلابك وحضورك وتقييماتك من مساحة واحدة، حتى لو بتدرّس في أكتر من مكان.",
-    status: "المنتج متاح للطلب",
-    featured: true,
+      "مواقع وتطبيقات وأنظمة رقمية تساعدك تنظّم شغلك التعليمي وتطوّر تجربة طلابك.",
+    status: "متاحة الآن",
+    availability: "available",
   },
   {
     slug: "lms-platforms",
@@ -17,7 +17,7 @@ export const services = [
     description:
       "تجربة تعليمية رقمية تجمع المحتوى والطلاب والتقييم والمتابعة في منصة واحدة.",
     status: "قريبًا",
-    featured: false,
+    availability: "upcoming",
   },
   {
     slug: "marketing",
@@ -27,7 +27,7 @@ export const services = [
     description:
       "ساعد طلابك يوصلوا لك من خلال حضور رقمي واضح وحملات مناسبة لهويتك.",
     status: "قريبًا",
-    featured: false,
+    availability: "upcoming",
   },
   {
     slug: "creative-media",
@@ -37,7 +37,7 @@ export const services = [
     description:
       "تصميمات السوشيال ميديا، الهوية البصرية، العروض والملفات التعليمية.",
     status: "قريبًا",
-    featured: false,
+    availability: "upcoming",
   },
   {
     slug: "publishing",
@@ -47,7 +47,7 @@ export const services = [
     description:
       "من غلاف الكتاب إلى تصميم الصفحات وتجهيز المحتوى في شكل احترافي متكامل.",
     status: "قريبًا",
-    featured: false,
+    availability: "upcoming",
   },
   {
     slug: "studio-production",
@@ -57,7 +57,7 @@ export const services = [
     description:
       "نوصّلك باستوديوهات مناسبة ونساعدك تنسّق تسجيل وإنتاج حصصك.",
     status: "قريبًا",
-    featured: false,
+    availability: "upcoming",
   },
   {
     slug: "printing",
@@ -65,9 +65,9 @@ export const services = [
     title: "الطباعة والإنتاج المادي",
     english: "Printing & Physical Production",
     description:
-      "بطاقات الطلاب والمطبوعات والمواد التي تدعم تجربة التدريس على أرض الواقع.",
+      "بطاقات الطلاب والمذكرات والمطبوعات والمواد التي تدعم تجربة التدريس.",
     status: "قريبًا",
-    featured: false,
+    availability: "upcoming",
   },
   {
     slug: "custom-solutions",
@@ -77,6 +77,6 @@ export const services = [
     description:
       "مواقع وتطبيقات وأنظمة مصممة حول طريقة عملك واحتياجاتك.",
     status: "قريبًا",
-    featured: false,
+    availability: "upcoming",
   },
 ] as const;

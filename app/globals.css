@@ -193,3 +193,18 @@ body{font-size:17px;line-height:1.9}
     width: 90%;
   }
 }
+
+
+/* Service / product separation and business baseline marker */
+.brand-promise{font-size:15px;letter-spacing:.04em;color:var(--blue);font-weight:700;margin-top:-8px}
+.section-actions{display:flex;justify-content:center;margin-top:28px}
+.product-grid .service-card{min-height:230px}
+
+
+@media(max-width:650px){.brand-promise{font-size:13px}}
+
+.status-available{background:#e8f5ee!important;color:#24734d!important}
+.status-upcoming{background:#f0f2f5!important;color:#657184!important}
+.service-card.featured .status-available{background:#ffffff20!important;color:#e0efff!important}
+.service-detail-meta .status-upcoming,.service-detail-aside>.status-upcoming{background:#f0f2f5;color:#657184}
+.selected-interest{margin:0;padding:10px 13px;border-radius:9px;background:#edf4fc;color:var(--navy);font-size:14px}

@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     template: "%s | مدارِك",
   },
   description:
-    "مدارِك — خدمات رقمية وبرمجية تساعد المعلّم على إدارة عمله وتطوير تجربته التعليمية.",
+    "مدارِك بتقدّم خدمات رقمية وحلول برمجية بتجمع احتياجات المعلّم تحت سقف واحد، وتساعده يدير شغله ويطوّر تجربته التعليمية.",
   openGraph: {
     title: "مدارِك",
-    description: "كل ما يحتاجه المعلّم، في مكان واحد.",
+    description: "خدمات رقمية وحلول برمجية تجمع احتياجات المعلّم تحت سقف واحد.",
     locale: "ar_EG",
     type: "website",
   },
@@ -47,8 +47,9 @@ export default function RootLayout({
                 />
               </span>
             </Link>
-            <nav>
+            <nav aria-label="التنقل الرئيسي">
               <Link href="/services">خدماتنا</Link>
+              <Link href="/products">منتجاتنا</Link>
               <Link href="/about">عن مدارك</Link>
             </nav>
             <Link href="/#early-access" className="nav-cta">
@@ -75,9 +76,11 @@ export default function RootLayout({
                     height={1024}
                   />
                 </Link>
-                <p>مساحة واحدة تدعم شغلك كمعلّم، من الإدارة إلى التجربة التعليمية.</p>
+                <p>خدمات رقمية وحلول برمجية تجمع احتياجات المعلّم تحت سقف واحد.</p>
               </div>
               <nav className="footer-links" aria-label="روابط مهمة">
+                <Link href="/services">خدماتنا</Link>
+                <Link href="/products">منتجاتنا</Link>
                 <Link href="/about">عن مدارك</Link>
                 <Link href="/privacy">سياسة الخصوصية</Link>
                 <Link href="/terms">الشروط والأحكام</Link>
