@@ -39,5 +39,5 @@ if (
 }
 
 console.log(
-  \`Business baseline v\${manifest.businessVersion}; website sync: \${manifest.syncStatus}\`,
+  "Business baseline v" + manifest.businessVersion + "; website sync: " + manifest.syncStatus,
 );
