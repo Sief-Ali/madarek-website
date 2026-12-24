@@ -102,9 +102,6 @@ export default function RootLayout({
                   سيف علي
                 </a>
               </span>
-              <span className="business-version">
-                Business baseline v{BUSINESS_BASELINE_VERSION}
-              </span>
             </small>
           </div>
         </footer>
