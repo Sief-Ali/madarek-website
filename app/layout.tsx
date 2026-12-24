@@ -4,7 +4,6 @@ import { Cairo } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import { SiteAnalytics } from "@/components/site-analytics";
-import { BUSINESS_BASELINE_VERSION } from "@/data/business-version";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -19,9 +18,6 @@ export const metadata: Metadata = {
   },
   description:
     "مدارِك — خدمات رقمية وبرمجية تساعد المعلّم على إدارة عمله وتطوير تجربته التعليمية.",
-  other: {
-    "madarek-business-version": BUSINESS_BASELINE_VERSION,
-  },
   openGraph: {
     title: "مدارِك",
     description: "كل ما يحتاجه المعلّم، في مكان واحد.",
