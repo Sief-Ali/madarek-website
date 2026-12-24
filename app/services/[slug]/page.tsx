@@ -1,15 +1,8 @@
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { services } from "@/data/services";
 import { serviceDetails } from "@/data/service-details";
 import type { Metadata } from "next";
-
-const legacyServiceRedirects: Record<string, string> = {
-  "lms-platforms": "software-solutions",
-  "custom-solutions": "software-solutions",
-  publishing: "software-solutions",
-  printing: "software-solutions",
-};
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -31,14 +24,14 @@ export default async function Service({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const legacyTarget = legacyServiceRedirects[slug];
-  if (legacyTarget) permanentRedirect(`/services/${legacyTarget}`);
-
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
 
   const detail = serviceDetails[service.slug];
   if (!detail) notFound();
+
+  const available = service.availability === "available";
+  const interestUrl = `/?interest=${service.slug}#early-access`;
 
   return (
     <>
@@ -52,7 +45,9 @@ export default async function Service({
           <h1>{service.title}</h1>
           <p className="service-detail-lead">{detail.introduction}</p>
           <div className="service-detail-meta">
-            <span className="status">{service.status}</span>
+            <span className={`status ${available ? "status-available" : "status-upcoming"}`}>
+              {service.status}
+            </span>
             <span>{service.english}</span>
           </div>
         </div>
@@ -79,25 +74,36 @@ export default async function Service({
                       ))}
                     </ul>
                   )}
-                  {section.title === "منتجات مدارك" && (
-                    <Link href="/products" className="service-back-link">
-                      استكشف منتجات مدارك ←
-                    </Link>
-                  )}
                 </div>
               </section>
             ))}
+            {service.slug === "printing" && (
+              <div className="detail-card">
+                <span className="eyebrow">متاح حاليًا</span>
+                <h3>طباعة بطاقات تعريف الطلاب</h3>
+                <p>
+                  طباعة بطاقات تعريف الطلاب متاحة حاليًا كقدرة مساندة، حتى مع
+                  كون خدمات الطباعة العامة ضمن المجالات القادمة.
+                </p>
+                <Link href="/?interest=student-id-printing#early-access" className="button secondary">
+                  استفسر عن بطاقات الطلاب
+                </Link>
+              </div>
+            )}
           </article>
 
           <aside className="service-detail-aside">
-            <span className="status">{service.status}</span>
-            <h3>عندك احتياج مشابه؟</h3>
+            <span className={`status ${available ? "status-available" : "status-upcoming"}`}>
+              {service.status}
+            </span>
+            <h3>{available ? "عندك احتياج مشابه؟" : "مهتم بالخدمة؟"}</h3>
             <p>
-              ابعتلنا تفاصيل احتياجك، وهنراجع معاك النطاق والخطوات المناسبة قبل
-              أي اتفاق.
+              {available
+                ? "شاركنا تفاصيل احتياجك، وهنكون على تواصل معاك لمناقشة الحل المناسب."
+                : "سجّل اهتمامك بالخدمة، وهنكون على تواصل معاك عند بدء استقبال الطلبات."}
             </p>
-            <Link href="/#early-access" className="button primary">
-              تواصل مع مدارك
+            <Link href={interestUrl} className="button primary">
+              {available ? "تواصل معنا" : "سجّل اهتمامك"}
             </Link>
             <Link href="/services" className="service-back-link">
               ← ارجع لكل الخدمات
