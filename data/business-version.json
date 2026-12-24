@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "businessVersion": "1.0.0",
+  "websiteSyncedVersion": null,
+  "syncStatus": "pending",
+  "sourceRepository": "Sief-Ali/madarek-business",
+  "sourceManifest": "business-version.json",
+  "lastVerifiedAt": null
+}
