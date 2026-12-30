@@ -130,6 +130,18 @@ export default function TeacherOperations() {
         </div>
       </section>
 
+      <section className="section soft">
+        <div className="container detail-card">
+          <span className="eyebrow">خدمة اختيارية لمستخدمي البرنامج</span>
+          <h2>طباعة بطاقات تعريف الطلاب</h2>
+          <p>
+            لو بتستخدم برنامج إدارة أعمال المعلّم، تقدر تطلب من مدارك طباعة
+            بطاقات تعريف الطلاب الخاصة بيك. الخدمة اختيارية، وتكلفتها منفصلة عن
+            سعر البرنامج، وهنوضّح لك تكلفة الطباعة قبل تأكيد الطلب.
+          </p>
+        </div>
+      </section>
+
       <section className="section soft" id="request">
         <div className="container request-layout">
           <div>

@@ -42,16 +42,6 @@ export default function Services() {
           ))}
         </div>
       </section>
-      <section className="section soft">
-        <div className="container detail-card">
-          <span className="eyebrow">قدرة متاحة</span>
-          <h2>طباعة بطاقات تعريف الطلاب</h2>
-          <p>
-            تتوفر حاليًا طباعة بطاقات تعريف الطلاب كقدرة مساندة، ويمكنك
-            الاستفسار عنها ضمن احتياجاتك.
-          </p>
-        </div>
-      </section>
     </>
   );
 }
