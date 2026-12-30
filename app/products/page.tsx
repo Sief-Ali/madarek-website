@@ -38,19 +38,6 @@ export default function Products() {
           ))}
         </div>
       </section>
-      <section className="section soft">
-        <div className="container detail-card">
-          <span className="eyebrow">العلاقة بين الخدمات والمنتجات</span>
-          <h2>الحلول البرمجية خدمة، وإدارة أعمال المعلّم منتج.</h2>
-          <p>
-            خدمة الحلول البرمجية تشمل تصميم وتطوير حلول مختلفة. إدارة أعمال
-            المعلّم منتج محدد من مدارك يندرج تحت المجال ده، وله صفحة مستقلة توضح إمكانياته وطريقة الحصول عليه.
-          </p>
-          <Link href="/services/software-solutions" className="button primary">
-            استكشف خدمة الحلول البرمجية
-          </Link>
-        </div>
-      </section>
     </>
   );
 }
